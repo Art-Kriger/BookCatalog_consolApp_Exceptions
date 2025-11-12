@@ -42,6 +42,4 @@ public class Library {
     public static void deleteUserBook(Book book) {
         userCatalog.remove(book);
     }
-
-
 }
