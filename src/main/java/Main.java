@@ -41,11 +41,13 @@ public class Main {
             }
             System.out.println("=================");
         } else if (option == 2) {
+            // Здесь работа с добавлением Арендной книги
             Checker.bookCheckToRent(messages, scanner);
         } else if (option == 3) {
+            // Здесь работа с Возвратом арендной книни
             Checker.bookCheckToCatalog(messages, scanner);
         } else if (option == 4) {
-
+            // Здесь добавление новой книни в каталог
             System.out.println(messages.getString("enterTitle"));
             String title = scanner.nextLine();
 
@@ -53,6 +55,7 @@ public class Main {
             String author = scanner.nextLine();
 
             System.out.println("=================");
+            // Проверка на наличие книги в общем каталоге и каталоге арендованных книг
             if (Checker.findBookCheck(title, author) != null) {
                 System.out.println(messages.getString("isAlreadyCatalog"));
             } else if (Checker.findUserBookCheck(title, author) != null) {

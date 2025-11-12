@@ -57,6 +57,7 @@ public class Checker {
 
 
         System.out.println("=================");
+        // Проверка на наличие книги в общем каталоге и каталоге арендованных книг
         if (Checker.findBookCheck(title, author) != null) {
             Book.setAvailableCopiesFalse();
             Book.setUserAvailableCopiesTrue();
@@ -84,6 +85,7 @@ public class Checker {
 
 
         System.out.println("=================");
+        // Проверка на наличие книги в общем каталоге и каталоге арендованных книг
         if (Checker.findBookCheck(title, author) != null) {
             System.out.println(messages.getString("isAlreadyCatalog"));
         } else if (Checker.findUserBookCheck(title, author) != null) {
