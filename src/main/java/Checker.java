@@ -1,14 +1,14 @@
 import myExceptions.InvalidOptionRange;
 
 import java.util.InputMismatchException;
+import java.util.List;
 import java.util.ResourceBundle;
 import java.util.Scanner;
 
 public class Checker {
     // Здесь проверка ввода опции до тех пор пока user не введет правильно --> возвращается правильная опция
-    public static byte optionCheck(ResourceBundle messages) {
+    public static byte optionCheck(ResourceBundle messages, Scanner scanner) {
         byte option;
-        Scanner scanner = new Scanner(System.in);
         while (true) {
             try {
                 option = scanner.nextByte();
@@ -23,7 +23,6 @@ public class Checker {
                 scanner.nextLine();
             }
         }
-        scanner.close();
         return option;
     }
 
@@ -48,10 +47,8 @@ public class Checker {
     }
 
 
-    public static void bookCheck(ResourceBundle messages, String message) {
-        // Здесь ввод данных книги + проверки + изменение каталогов
-        Scanner scanner = new Scanner(System.in);
-
+    public static void bookCheckToRent(ResourceBundle messages, Scanner scanner) {
+        // Здесь ввод данных книги + проверки + изменение каталогов (Чтобы арендовать)
         System.out.println(messages.getString("enterTitle"));
         String title = scanner.nextLine();
 
@@ -68,13 +65,38 @@ public class Checker {
             Library.deleteBook(book);
             Library.addUserBook(book);
 
-            System.out.println(message);
+            System.out.println(messages.getString("rentedSuccessfully"));
         } else if (Checker.findUserBookCheck(title, author) != null) {
-            System.out.println(message);
+            System.out.println(messages.getString("isAlreadyRented"));
         } else {
             System.out.println(messages.getString("noBook"));
         }
         System.out.println("=================");
-        scanner.close();
+    }
+
+    public static void bookCheckToCatalog(ResourceBundle messages, Scanner scanner) {
+        // Здесь ввод данных книги + проверки + изменение каталогов (чтобы вернуть книгу)
+        System.out.println(messages.getString("enterTitle"));
+        String title = scanner.nextLine();
+
+        System.out.println(messages.getString("enterAuthor"));
+        String author = scanner.nextLine();
+
+
+        System.out.println("=================");
+        if (Checker.findBookCheck(title, author) != null) {
+            System.out.println(messages.getString("isAlreadyCatalog"));
+        } else if (Checker.findUserBookCheck(title, author) != null) {
+            Book.setAvailableCopiesTrue();
+            Book.setUserAvailableCopiesFalse();
+
+            Book book = Checker.findUserBookCheck(title, author);
+            Library.addBook(book);
+            Library.deleteUserBook(book);
+            System.out.println(messages.getString("returnBookSuccessfully"));
+        } else {
+            System.out.println(messages.getString("noBook"));
+        }
+        System.out.println("=================");
     }
 }

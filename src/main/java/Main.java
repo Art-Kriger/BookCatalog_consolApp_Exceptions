@@ -7,6 +7,8 @@ public class Main {
     private static final ResourceBundle messages = ResourceBundle.getBundle("messages",
             new Locale("ru"));
 
+    // Создаем единый сканнер
+    private static Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args) {
         System.out.println(messages.getString("welcome"));
@@ -14,7 +16,7 @@ public class Main {
         //Начало работы приложения
         while (true) {
             System.out.println(messages.getString("home"));
-            byte option = Checker.optionCheck(messages);
+            byte option = Checker.optionCheck(messages, scanner);
             optionManager(option);
         }
     }
@@ -25,22 +27,24 @@ public class Main {
             System.out.println("=================");
             if (Book.getAvailableCopies() > 0) {
                 System.out.println(messages.getString("catalogQuantityTrue") + Book.getAvailableCopies());
+                System.out.println("-----------------");
                 Library.showCatalog();
             } else {
                 System.out.println(messages.getString("catalogQuantityFalse"));
             }
+
             if (Book.getUserAvailableCopies() != 0) {
+                System.out.println("-----------------");
                 System.out.println(messages.getString("userCatalogQuantity") + Book.getUserAvailableCopies());
                 System.out.println("-----------------");
                 Library.showUserCatalog();
             }
             System.out.println("=================");
         } else if (option == 2) {
-            Checker.bookCheck(messages, messages.getString("rentedSuccessfully"));
+            Checker.bookCheckToRent(messages, scanner);
         } else if (option == 3) {
-            Checker.bookCheck(messages, messages.getString("isAlreadyRented"));
+            Checker.bookCheckToCatalog(messages, scanner);
         } else if (option == 4) {
-            Scanner scanner = new Scanner(System.in);
 
             System.out.println(messages.getString("enterTitle"));
             String title = scanner.nextLine();
@@ -62,7 +66,6 @@ public class Main {
 
             }
             System.out.println("=================");
-            scanner.close();
         } else {
             System.out.println(messages.getString("goodbye"));
             System.exit(1);

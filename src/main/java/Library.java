@@ -1,19 +1,21 @@
+import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
 
 public class Library {
-    private static List<Book> catalog; // Каталог системы
+    private static List<Book> catalog = new LinkedList<>(); // Каталог системы
 
-    private static List<Book> userCatalog; // арендованные книги
+    private static List<Book> userCatalog = new LinkedList<>(); // арендованные книги
 
     public static void showCatalog() {
         for (int i = 0; i < catalog.size(); i++) {
-            System.out.println(i + 1 + catalog.get(i).toString());
+            System.out.println(i + 1 + ". " + catalog.get(i).toString());
         }
     }
 
     public static void showUserCatalog() {
         for (int i = 0; i < userCatalog.size(); i++) {
-            System.out.println(i + 1 + userCatalog.get(i).toString());
+            System.out.println(i + 1 + ". " + userCatalog.get(i).toString());
         }
     }
 
